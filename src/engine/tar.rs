@@ -374,6 +374,8 @@ struct Parallel<W: Write> {
     to: Option<W>,
     filter: Filter,
     level: u32,
+    /// How much is packed in one round, a part for every core.
+    size: usize,
     /// Not enough for a round yet.
     waiting: Vec<u8>,
 }
@@ -383,11 +385,13 @@ const PART: usize = 900_000;
 
 impl<W: Write> Parallel<W> {
     fn new(to: W, filter: Filter, level: u32) -> Self {
+        let size = PART * threads();
         Parallel {
             to: Some(to),
             filter,
             level,
-            waiting: Vec::with_capacity(PART * threads()),
+            size,
+            waiting: Vec::with_capacity(size),
         }
     }
 
@@ -425,7 +429,7 @@ fn pack_part(part: &[u8], filter: Filter, level: u32) -> io::Result<Vec<u8>> {
 
 impl<W: Write> Write for Parallel<W> {
     fn write(&mut self, data: &[u8]) -> io::Result<usize> {
-        let room = PART * threads() - self.waiting.len();
+        let room = self.size - self.waiting.len();
         let count = data.len().min(room);
         self.waiting.extend_from_slice(&data[..count]);
         if count == room {

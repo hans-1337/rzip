@@ -25,7 +25,7 @@ use std::{
     io::{self, Read},
     path::{Path, PathBuf},
     sync::{
-        Mutex,
+        Mutex, OnceLock,
         atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering},
     },
 };
@@ -276,7 +276,9 @@ pub fn set_threads(most: usize) {
 
 /// How many cores should work.
 pub fn threads() -> usize {
-    let all = std::thread::available_parallelism().map_or(2, |count| count.get());
+    // The system takes its time to answer, so it's only asked once.
+    static ALL: OnceLock<usize> = OnceLock::new();
+    let all = *ALL.get_or_init(|| std::thread::available_parallelism().map_or(2, |all| all.get()));
     match MOST_THREADS.load(Ordering::Relaxed) {
         0 => all,
         most => all.min(most),
