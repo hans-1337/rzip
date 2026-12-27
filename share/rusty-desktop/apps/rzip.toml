@@ -1,0 +1,245 @@
+# The settings of rzip. rzip makes its own settings page from this file, and the
+# Settings of Rusty Desktop read it as well. Every setting has to be in here.
+command = "rzip"
+name = "rzip"
+icon = "archive"
+config = "rzip/config.toml"
+
+[[pages]]
+name = ["Personalization", "Přizpůsobení"]
+
+[[pages.rows]]
+kind = "title"
+name = ["Colors", "Barvy"]
+
+[[pages.rows]]
+kind = "choice"
+key = "look.theme"
+name = ["Mode", "Režim"]
+default = "auto"
+values = ["auto", "dark", "light"]
+labels = [["Like the desktop", "Podle plochy"], ["Dark", "Tmavý"], ["Light", "Světlý"]]
+
+[[pages.rows]]
+kind = "color"
+key = "look.accent"
+name = ["Accent color", "Barva zvýraznění"]
+default = ""
+
+[[pages.rows]]
+kind = "title"
+name = ["View", "Zobrazení"]
+
+[[pages.rows]]
+kind = "slider"
+key = "view.row_height"
+name = ["Height of the lines", "Výška řádků"]
+default = 30
+from = 22
+to = 48
+step = 2
+
+[[pages.rows]]
+kind = "list"
+key = "view.sort"
+name = ["Sort by", "Řadit podle"]
+default = "name"
+values = ["name", "modified", "packed", "size"]
+labels = [["Name", "Název"], ["Changed", "Změněno"], ["Packed", "Zabaleno"], ["Size", "Velikost"]]
+
+[[pages.rows]]
+kind = "switch"
+key = "view.backwards"
+name = ["Backwards", "Obráceně"]
+default = false
+
+[[pages.rows]]
+kind = "switch"
+key = "view.hidden"
+name = ["Hidden files", "Skryté soubory"]
+default = false
+
+[[pages.rows]]
+kind = "choice"
+key = "look.language"
+name = ["Language", "Jazyk"]
+default = "auto"
+values = ["auto", "english", "czech"]
+labels = [["Like the desktop", "Podle plochy"], "English", "Čeština"]
+
+[[pages]]
+name = ["Archives", "Archivy"]
+
+[[pages.rows]]
+kind = "title"
+name = ["Packing", "Balení"]
+
+[[pages.rows]]
+kind = "list"
+key = "pack.format"
+name = ["Usual format", "Obvyklý formát"]
+default = "zip"
+values = ["zip", "7z", "tar.zst", "tar.gz", "tar.xz"]
+labels = ["zip", "7z", "tar.zst", "tar.gz", "tar.xz"]
+help = ["zip opens everywhere, 7z is the smallest, tar.zst the fastest", "zip se otevře všude, 7z je nejmenší, tar.zst nejrychlejší"]
+
+[[pages.rows]]
+kind = "slider"
+key = "pack.level"
+name = ["Level: 1 is fast, 9 is small", "Stupeň: 1 je rychlý, 9 malý"]
+default = 5
+from = 1
+to = 9
+step = 1
+
+[[pages.rows]]
+kind = "title"
+name = ["Unpacking", "Rozbalování"]
+
+[[pages.rows]]
+kind = "choice"
+key = "unpack.folder"
+name = ["Into a new folder", "Do nové složky"]
+default = "smart"
+values = ["smart", "always", "never"]
+labels = [["If needed", "Když je třeba"], ["Always", "Vždy"], ["Never", "Nikdy"]]
+help = ["If needed: only when there is more than one thing in the archive", "Když je třeba: jen když je v archivu více věcí"]
+
+[[pages.rows]]
+kind = "choice"
+key = "unpack.existing"
+name = ["Files that exist already", "Soubory, které už existují"]
+default = "both"
+values = ["both", "replace", "skip"]
+labels = [["Keep both", "Nechat oba"], ["Replace", "Nahradit"], ["Skip", "Přeskočit"]]
+
+[[pages.rows]]
+kind = "switch"
+key = "unpack.show"
+name = ["Show the files afterwards", "Potom soubory ukázat"]
+default = false
+
+[[pages]]
+name = ["Shortcuts", "Klávesové zkratky"]
+
+[[pages.rows]]
+kind = "text"
+name = ["Arrow keys, Enter, Backspace and letters work as you would expect.", "Šipky, Enter, Backspace a písmena fungují, jak byste čekali."]
+
+[[pages.rows]]
+kind = "title"
+name = ["Archives", "Archivy"]
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.extract"
+name = ["Extract", "Rozbalit"]
+default = "Ctrl+E"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.extract_to"
+name = ["Extract to…", "Rozbalit do…"]
+default = "Ctrl+Shift+E"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.pack"
+name = ["Pack the selected files", "Zabalit vybrané soubory"]
+default = "Ctrl+N"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.remove"
+name = ["Remove from the archive", "Odstranit z archivu"]
+default = "Delete"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.test"
+name = ["Test the archive", "Vyzkoušet archiv"]
+default = "Ctrl+T"
+
+[[pages.rows]]
+kind = "title"
+name = ["Files", "Soubory"]
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.copy"
+name = ["Copy", "Kopírovat"]
+default = "Ctrl+C"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.paste"
+name = ["Add the copied files", "Přidat zkopírované soubory"]
+default = "Ctrl+V"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.select_all"
+name = ["Select everything", "Vybrat vše"]
+default = "Ctrl+A"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.search"
+name = ["Search", "Hledat"]
+default = "Ctrl+F"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.path"
+name = ["Type a path", "Napsat cestu"]
+default = "Ctrl+L"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.up"
+name = ["To the folder above", "O složku výš"]
+default = "Alt+Up"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.refresh"
+name = ["Refresh", "Obnovit"]
+default = "F5"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.hidden"
+name = ["Hidden files", "Skryté soubory"]
+default = "Ctrl+H"
+
+[[pages.rows]]
+kind = "title"
+name = ["Window", "Okno"]
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.close"
+name = ["Close", "Zavřít"]
+default = "Ctrl+W"
+
+[[pages.rows]]
+kind = "keys"
+key = "keys.settings"
+name = ["Settings", "Nastavení"]
+default = "Ctrl+comma"
+
+[[pages]]
+name = ["Performance", "Výkon"]
+
+[[pages.rows]]
+kind = "slider"
+key = "performance.threads"
+name = ["Processor cores to use", "Kolik jader procesoru použít"]
+default = 0
+from = 0
+to = 32
+step = 1
+
+[[pages.rows]]
+kind = "text"
+name = ["0 uses all cores. A smaller number leaves some for other programs.", "0 použije všechna jádra. Menší číslo nechá něco ostatním programům."]

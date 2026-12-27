@@ -1,0 +1,23 @@
+[package]
+name = "rusty-ui"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "The window, the controls and the look that all Rusty apps share"
+
+[features]
+# A terminal that can be a part of a window.
+terminal = ["dep:alacritty_terminal"]
+
+[dependencies]
+ab_glyph = "0.2"
+alacritty_terminal = { version = "0.26", optional = true }
+anyhow = "1.0"
+freedesktop-icons = "0.4"
+memmap2 = "0.9"
+resvg = { version = "0.51", default-features = false }
+rustix = { version = "1", features = ["event", "fs", "pipe", "termios"] }
+serde = { version = "1", features = ["derive"] }
+smithay-client-toolkit = { version = "0.20", default-features = false, features = ["calloop", "xkbcommon"] }
+tiny-skia = { version = "0.12", features = ["png-format"] }
+toml = "1"

@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=rzip
+GenericName=Archives
+GenericName[cs]=Archivy
+Comment=Packs and unpacks archives of all kinds
+Comment[cs]=Balí a rozbaluje archivy všech druhů
+Exec=rzip %f
+Icon=rzip
+Terminal=false
+StartupWMClass=rzip
+Categories=Utility;Archiving;Compression;
+Keywords=zip;7z;rar;tar;extract;compress;rozbalit;zabalit;
+MimeType=application/zip;application/x-7z-compressed;application/vnd.rar;application/x-rar;application/x-tar;application/x-compressed-tar;application/x-zstd-compressed-tar;application/x-xz-compressed-tar;application/x-bzip2-compressed-tar;application/x-bzip-compressed-tar;application/x-lz4-compressed-tar;application/x-lzma-compressed-tar;application/x-brotli-compressed-tar;application/gzip;application/zstd;application/x-xz;application/x-bzip2;application/x-lz4;application/x-lzma;application/x-brotli;application/x-compress;application/vnd.ms-cab-compressed;application/x-lha;application/x-cpio;application/x-xar;application/x-archive;application/x-cd-image;application/vnd.efi.iso;application/vnd.debian.binary-package;application/x-rpm;application/java-archive;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings
+Name[cs]=Nastavení
+Exec=rzip --settings
