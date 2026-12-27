@@ -13,7 +13,6 @@ terminal = ["dep:alacritty_terminal"]
 ab_glyph = "0.2"
 alacritty_terminal = { version = "0.26", optional = true }
 anyhow = "1.0"
-freedesktop-icons = "0.4"
 memmap2 = "0.9"
 resvg = { version = "0.51", default-features = false }
 rustix = { version = "1", features = ["event", "fs", "pipe", "termios"] }

@@ -11,7 +11,7 @@ use std::{
 use resvg::usvg;
 use tiny_skia::{FilterQuality, Pixmap, PixmapPaint, Transform};
 
-use crate::theme::Color;
+use crate::{icon_theme, theme::Color};
 
 /// Where the wanted icon isn't in the chosen theme, it is searched here.
 const OTHER_THEMES: [&str; 3] = ["breeze-dark", "Adwaita", "hicolor"];
@@ -347,27 +347,9 @@ pub fn find(icon: &str, theme: &str, size: u32) -> Option<PathBuf> {
     if icon.starts_with('/') {
         return Some(icon.into());
     }
-    let size = size.min(512) as u16;
-    // Drawings (svg) are sharp in every size, so try to find one first.
-    let search = |theme: &str| {
-        let lookup = |size| {
-            freedesktop_icons::lookup(icon)
-                .with_size(size)
-                .with_theme(theme)
-        };
-        // The themes have no larger ones, and would return some other icon.
-        (lookup(size.min(64)).force_svg().find()).or_else(|| lookup(size).find())
-    };
     std::iter::once(theme)
         .chain(OTHER_THEMES)
-        .find_map(search)
-        // Another size of a picture can be used as well.
-        .or_else(|| {
-            [256, 128, 64, 48, 32]
-                .iter()
-                .find_map(|size| freedesktop_icons::lookup(icon).with_size(*size).find())
-        })
-        .filter(|file| file.extension().is_some_and(|kind| kind != "xpm"))
+        .find_map(|theme| icon_theme::find(icon, theme, size))
 }
 
 pub fn resize(mut picture: Pixmap, size: u32) -> Option<Pixmap> {

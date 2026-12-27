@@ -15,6 +15,7 @@ pub mod app_settings;
 pub mod canvas;
 pub mod clipboard;
 pub mod files;
+mod icon_theme;
 pub mod icons;
 pub mod lang;
 pub mod look;
