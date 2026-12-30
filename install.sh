@@ -1,5 +1,6 @@
 #!/bin/bash
-# Builds this app and installs it.
+# Builds this app and installs it. The download from the releases on GitHub is
+# built already, there it only installs.
 #
 #   ./install.sh               build and install
 #   ./install.sh --uninstall   remove it again, your settings stay
@@ -44,9 +45,17 @@ if [ "$(id -u)" = 0 ] && [ -z "$DESTDIR" ]; then
     echo "Please run this as a normal user, it asks for the password when it needs it."
     exit 1
 fi
-command -v cargo >/dev/null || { echo "Rust is missing, see https://rustup.rs"; exit 1; }
-cargo build --release --locked
-built=${CARGO_TARGET_DIR:-target}/release/$name
+if [ -e ready-made ]; then
+    built=target/release/$name
+    if [ -z "$DESTDIR" ] && ldd "$built" 2>&1 | grep -E "not found"; then
+        echo "Please install what is missing, and update your system."
+        exit 1
+    fi
+else
+    command -v cargo >/dev/null || { echo "Rust is missing, see https://rustup.rs"; exit 1; }
+    cargo build --release --locked
+    built=${CARGO_TARGET_DIR:-target}/release/$name
+fi
 
 for file in "${files[@]}"; do
     path=${file#* }

@@ -30,7 +30,16 @@ Linux has.
 
 ## Install
 
-You need [Rust](https://rustup.rs), a C and C++ compiler and `libxkbcommon`:
+On an up-to-date Arch Linux with `libxkbcommon`, there is nothing to build:
+
+```bash
+curl -LO https://github.com/hans-1337/rzip/releases/latest/download/rzip-x86_64.tar.gz
+curl -LO https://github.com/hans-1337/rzip/releases/latest/download/SHA256SUMS
+sha256sum -c SHA256SUMS && tar -xzf rzip-x86_64.tar.gz
+./rzip-x86_64/install.sh
+```
+
+To build it yourself, you need [Rust](https://rustup.rs), a C and C++ compiler and `libxkbcommon`:
 
 ```bash
 git clone https://github.com/hans-1337/rzip
